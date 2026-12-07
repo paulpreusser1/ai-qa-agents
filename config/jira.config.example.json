@@ -1,0 +1,74 @@
+{
+  "_help": "Copy to config/jira.config.json (gitignored) and fill in. An empty id means 'not configured': agents omit the field, or look it up by name and tell you the id to paste here. Keys starting with _ are comments.",
+  "schema_version": 1,
+  "site_url": "",
+  "cloud_id": "",
+  "projects": { "default": "PROJ", "bugs": "PROJ", "tasks": "PROJ" },
+  "labels": { "ai_assisted": "ai-assisted" },
+  "discipline_prefixes": [
+    { "prefix": "[FE]", "meaning": "Frontend" },
+    { "prefix": "[BE]", "meaning": "Backend" },
+    { "prefix": "[DE]", "meaning": "Design" },
+    { "prefix": "[QA]", "meaning": "Quality Assurance" }
+  ],
+  "issue_types": {
+    "task": { "name": "Task", "id": "" },
+    "internal_bug": { "name": "Bug", "id": "" },
+    "external_bug": { "name": "Bug", "id": "", "enabled": true }
+  },
+  "priorities": {
+    "default": "Medium",
+    "levels": { "Highest": "1", "High": "2", "Medium": "3", "Low": "4", "Lowest": "5" }
+  },
+  "fields": {
+    "tester": { "id": "", "name": "Tester", "type": "user" },
+    "reviewer": { "id": "", "name": "Reviewer", "type": "user" },
+    "reviewer_2": { "id": "", "name": "Second reviewer", "type": "user" },
+    "design_reviewer": { "id": "", "name": "Design reviewer", "type": "user" },
+    "developer": { "id": "", "name": "Developer", "type": "user" },
+    "epic_link": { "id": "", "name": "Epic Link", "type": "string" },
+    "start_date": { "id": "", "name": "Start date", "type": "date" },
+    "story_points": { "id": "", "name": "Story Points", "type": "number" },
+    "sprint": { "id": "", "name": "Sprint", "type": "sprint" },
+    "release_tag": { "id": "", "name": "Release", "type": "labels" },
+    "development_type": { "id": "", "name": "Development type", "type": "select" },
+    "domain": { "id": "", "name": "Product area", "type": "select" },
+    "sprint_priority": { "id": "", "name": "Sprint priority", "type": "select" },
+    "qa_notes": { "id": "", "name": "QA notes", "type": "text" },
+    "reproduction_steps": { "id": "", "name": "Steps to reproduce", "type": "text" },
+    "expected_behavior": { "id": "", "name": "Expected behaviour", "type": "text" },
+    "actual_behavior": { "id": "", "name": "Actual behaviour", "type": "text" },
+    "additional_info": { "id": "", "name": "Additional information", "type": "text" },
+    "environment": { "id": "", "name": "Environment", "type": "text" },
+    "task_description": { "id": "", "name": "Task details", "type": "text" },
+    "severity": { "id": "", "name": "Severity", "type": "select" },
+    "customer_impact": { "id": "", "name": "Customer impact", "type": "text" },
+    "reporter_source": { "id": "", "name": "Reported by", "type": "string" },
+    "discussion_link": { "id": "", "name": "Discussion link", "type": "string" }
+  },
+  "options": {
+    "development_type": { "New feature": "", "Defect": "", "Technical debt": "", "Operations": "", "Security": "", "Other": "" },
+    "domain": { "User interface": "", "Reporting": "", "Data and import": "", "Billing": "", "Integrations": "", "Platform": "" },
+    "sprint_priority": { "Highest": "", "High": "", "Medium": "", "Low": "", "Lowest": "" },
+    "severity": { "critical": "", "major": "", "minor": "" }
+  },
+  "defaults": {
+    "task": { "development_type": "New feature" },
+    "internal_bug": { "development_type": "Defect" },
+    "external_bug": { "development_type": "Defect" }
+  },
+  "internal_bug": {
+    "use_discipline_prefix": true,
+    "required": ["summary", "reproduction_steps", "expected_behavior", "actual_behavior", "priority"],
+    "optional": ["description", "sprint", "sprint_priority", "epic_link", "domain", "additional_info", "environment", "labels", "parent"],
+    "not_at_intake": ["assignee", "story_points", "tester", "reviewer", "reviewer_2", "developer"]
+  },
+  "external_bug": {
+    "use_discipline_prefix": false,
+    "required": ["summary", "description", "severity", "priority", "reproduction_steps", "expected_behavior", "actual_behavior"],
+    "optional": ["customer_impact", "reporter_source", "environment", "discussion_link", "additional_info", "domain"],
+    "not_at_intake": ["assignee", "story_points", "sprint", "sprint_priority", "epic_link"],
+    "_severity_help": "critical = system down or a key workflow fully blocked; major = important function impaired, workaround exists; minor = cosmetic or low impact. Edit the labels and the map below to match your team.",
+    "severity_to_priority": { "critical": "Highest", "major": "High", "minor": "Medium" }
+  }
+}

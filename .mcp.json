@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "[ -n \"$APP_PROFILE\" ] || APP_PROFILE=default; exec npx -y @playwright/mcp@0.0.81 --browser chrome --isolated --storage-state \".claude/.auth/app-storage.$APP_PROFILE.json\""
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${APP_SRC_PATH:-.}"
+      ]
+    }
+  }
+}

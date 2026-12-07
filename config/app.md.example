@@ -1,0 +1,64 @@
+# About your app
+
+Describe your app here. Agents read this file instead of guessing. Every section is optional;
+delete what does not apply. Keep it short and factual. No secrets.
+
+## Overview
+<!-- What the app is, who uses it, UI technology (e.g. React SPA, server-rendered pages, web components). -->
+
+## Areas and URLs
+<!-- Main areas and their URL patterns, e.g. `Settings > Notification templates` → `/settings/notifications`. -->
+
+## Login
+<!-- How login works (form / single sign-on / none). What a signed-out page looks like (title, URL
+part such as `/login`). Does a new login end other sessions of the same user? Which test
+accounts and roles exist (one account only = role scenarios are blocked-env). -->
+
+## Requests to block
+<!-- URL globs the browser should abort on every page, e.g. an announcement or chat widget:
+`https://widgets.example.com/announce/**`. -->
+
+## Known console noise
+<!-- Console messages and failed requests that are expected locally and never a defect, e.g.
+a framework dev-mode warning, 404s on placeholder images, 429s from an error-reporting service. -->
+
+## Server error log
+<!-- Where server-side exceptions show up: a page in the app (URL), a command
+(`docker compose logs web --since 15m`), or "none". -->
+
+## Test data and seeding
+<!-- First choice: an app seed command, if you have one (e.g. `npm run seed -- --user demo`);
+name it here. Otherwise agents call the API through `bash scripts/app-api.sh <METHOD> <path>
+[json-file]`, which sends requests to $APP_API_URL and the token APP_API_TOKEN (header
+`Authorization: Bearer` unless APP_API_AUTH_HEADER says otherwise). List the endpoints for the
+entities tests need most, the naming prefix on shared environments (default: the ticket key),
+and what must never be created or changed. -->
+
+## Background jobs
+<!-- How queued and scheduled jobs run locally and how to trigger them by hand; which ones cannot
+be triggered early. -->
+
+## After a branch switch
+<!-- Commands to run after checking out another branch: install dependencies, run migrations,
+clear caches, rebuild assets, restart services. Symptoms of skipping them. -->
+
+## Code layout
+<!-- Where API handlers, services, data access and frontend code live in $APP_SRC_PATH; source
+directories to diff (default: whole repo); where tests live and how they are named; which
+pre-commit hooks run. -->
+
+## Styles and design tokens
+<!-- Where component styles live; class naming (never target generated/hashed classes); the
+token file (also set APP_DESIGN_TOKENS_FILE). -->
+
+## UI quirks
+<!-- Controls that need special handling, e.g. segmented controls built from hidden radio
+inputs (click the input, not the label), multi-select chips that need two Enter presses,
+dialogs whose "share with everyone" box is checked by default. -->
+
+## Lists and counts
+<!-- Lists that apply hidden default filters (archived, soft-deleted, other tenants), badges that
+show unfiltered totals, where a reliable result count is shown. -->
+
+## Do not touch
+<!-- Shared accounts, user preferences or settings a test must never change. -->

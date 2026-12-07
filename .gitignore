@@ -1,0 +1,40 @@
+# AI-generated output (skills, commands, agents)
+.claude/output/
+
+# OS
+.DS_Store
+
+# Folders
+private/
+plans/
+worktrees/
+node_modules/
+.playwright-mcp/
+.vscode/
+.claude/.auth/
+.claude/data/
+logs/
+test-plans/
+
+# Files
+playground.md
+
+# Profiles: only the README and the template are shared. Real profiles, overlays and
+# per-profile settings files are per machine (profiles/README.md).
+profiles/*
+!profiles/README.md
+!profiles/default.env.example
+
+# Local app and Jira configuration (templates: config/*.example*)
+config/jira.config.json
+config/app.md
+config/figma-typography.tsv
+
+# Personal Claude Code settings. The shared half lives in .claude/settings.json,
+# which is committed; Claude Code merges the two. Ignored here and not only in a
+# global gitignore, so a fresh clone cannot commit someone's local paths.
+.claude/settings.local.json
+
+# IDE
+.idea/*
+

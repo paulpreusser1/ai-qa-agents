@@ -1,0 +1,48 @@
+{
+    "mcpServers": {
+        "chrome-devtools": {
+            "command": "npx",
+            "args": [
+                "chrome-devtools-mcp@1.9.0"
+            ]
+        },
+        "playwright": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@playwright/mcp@0.0.81",
+                "--browser",
+                "chrome",
+                "--isolated",
+                "--storage-state",
+                "${AI_QA_AGENTS_PATH}/.claude/.auth/app-storage.default.json"
+            ]
+        },
+        "figma": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "figma-developer-mcp@0.13.2",
+                "--stdio"
+            ],
+            "env": {
+                "FIGMA_API_KEY": "${FIGMA_API_KEY}"
+            }
+        },
+        "atlassian": {
+            "type": "http",
+            "url": "https://mcp.atlassian.com/v1/mcp"
+        },
+        "filesystem": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-filesystem",
+                "${APP_SRC_PATH}"
+            ],
+            "env": {
+                "APP_SRC_PATH": "${APP_SRC_PATH}"
+            }
+        }
+    }
+}
